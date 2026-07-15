@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一年级科学</title>
+    <!-- Tailwind CSS 引入 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // 开启 Tailwind 对 Class 模式深色模式的支持
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- Animate.css 引入 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Google Fonts 引入 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f0f9ff;
+            transition: font-size 0.2s ease-in-out;
+        }
+        
+        /* ==========================
+           🎨 中英文分流、完美共存字体栈
+           ========================== */
+        /* 标准楷体：中文字体走楷体，英文/拼音/马来文保留现代 Inter 无衬线 */
+        .font-style-kaiti, .font-style-kaiti * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'KaiTi', 'STKaiti', 'DFKai-SB', 'Noto Serif SC', serif !important;
+        }
+        /* 快乐幼体：中文字体走幼体，英文/拼音/马来文保留现代 Inter 无衬线 */
+        .font-style-kids, .font-style-kids * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'ZCOOL KuaiLe', cursive, sans-serif !important;
+        }
+        /* 高清黑体：中文字体走标准黑体，英文/拼音/马来文保留现代 Inter 无衬线 */
+        .font-style-sans, .font-style-sans * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'Noto Sans SC', sans-serif !important;
+        }
+        
+        /* ==========================
+           📐 动态根字号比例缩放系统 (根治任何响应式缩放冲突，投影仪完美展现)
+           ========================== */
+        html.font-size-sm { font-size: 14px !important; }
+        html.font-size-md { font-size: 16px !important; }
+        html.font-size-lg { font-size: 20px !important; }
+        
+        /* 自定义滚动条 */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        /* 漂浮动画 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* ==========================
+           🎯 图文配对（Game 3）图案自动拉大完美适配核心样式
+           ========================== */
+        #g3-target-image img {
+            max-height: 100% !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+        }
+        #g3-target-image svg {
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+</head>
+<body id="app-body" class="h-screen h-[100dvh] flex flex-col overflow-hidden select-none bg-sky-50 text-slate-800 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100 font-style-kaiti">
+
+    <script>
+        // 默认预设的高保真矢量SVG（作为本地图片文件缺失时的降级备用图标）
+        const DEFAULT_SVGS = {
+            eye: `<svg class="w-16 h-16 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+            ear: `<svg class="w-16 h-16 text-teal-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 5c-2-2-6-2-8 .5s0 6.5 2 7.5c1.5.8 2 2.2 1 3.5s-2.5 2-4 .5M8.5 8c1-1 3-1 4 1"/></svg>`,
+            nose: `<svg class="w-16 h-16 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12a3 3 0 003 3h1m-8-3a3 3 0 013-3V4"/></svg>`,
+            tongue: `<svg class="w-16 h-16 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10c2 4 14 4 16 0M9 12v3a3 3 0 006 0v-3"/></svg>`,
+            skin: `<svg class="w-16 h-16 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0-1.1.9-2 2-2s2 .9 2 2v3m-8-3c0-1.1.9-2 2-2s2 .9 2 2v3m-4-3c0-1.1.9-2 2-2s2 .9 2 2v5m-8-5c0-1.1.9-2 2-2s2 .9 2 2v8a5 5 0 0010 0v-6"/></svg>`,
+            sensory: `<svg class="w-16 h-16 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 21a7 7 0 0114 0M12 12v3M9 14h6"/></svg>`,
+            vision: `<svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2 12h3m14 0h3M12 2v3m0 14v3"/></svg>`,
+            hearing: `<svg class="w-16 h-16 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M17.657 5.757a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`,
+            smell: `<svg class="w-16 h-16 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19v-4a3 3 0 00-3-3H8M18 7c-2 1-3 3-3 5M15 6c-1 1-2 2-2 4"/></svg>`,
+            taste: `<svg class="w-16 h-16 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a4 4 0 004-4V7a4 4 0 00-8 0v4a4 4 0 004 4zM12 3v2M12 19l2 2m-2-2l-2 2"/></svg>`,
+            touch: `<svg class="w-16 h-16 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.657l-2.12 2.122"/></svg>`,
+            faculty: `<svg class="w-16 h-16 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>`,
+            oral: `<svg class="w-16 h-16 text-yellow-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>`,
+            drawing: `<svg class="w-16 h-16 text-pink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`,
+            writing: `<svg class="w-16 h-16 text-violet-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+            ict: `<svg class="w-16 h-16 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 00-2 2z"/></svg>`,
+            apparatus: `<svg class="w-16 h-16 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`,
+            materials: `<svg class="w-16 h-16 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19h6M9 7h6M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 00-2 2z"/></svg>`,
+            specimens: `<svg class="w-16 h-16 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5h6M9 20h6M7 8h10a2 2 0 012 2v8a2 2 0 01-2 2H7a2 2 0 01-2-2v-8a2 2 0 012-2zM12 11c1 2 2 3 0 5s-2-3 0-5z"/></svg>`,
+            cleaning: `<svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v5m0 4v4m0 4v2m-6-8h12M4 12c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z"/></svg>`,
+            storing: `<svg class="w-16 h-16 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 16h14M3 4h18M3 20h18M12 4v16"/></svg>`,
+            observe: `<svg class="w-16 h-16 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+            classify: `<svg class="w-16 h-16 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>`,
+            lineup: `<svg class="w-16 h-16 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+            listen: `<svg class="w-16 h-16 text-pink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15.536 8.464a5 5 0 010 7.072M17.657 5.757a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`,
+            noplay: `<svg class="w-16 h-16 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>`,
+            living: `<svg class="w-16 h-16 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+            nonliving: `<svg class="w-16 h-16 text-stone-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>`,
+            bird: `<svg class="w-16 h-16 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`,
+            fish: `<svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`,
+            flower: `<svg class="w-16 h-16 text-pink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+            root: `<svg class="w-16 h-16 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14M7 7l10 10M17 7L7 10"/></svg>`
+        };
+
+        // 🌟 课件数据源配置中心 (已完成本地英语路径文件名全映射，且马来文全部转为小写字母)
+        const CAMPUS_DATA = [
+            {
+                id: 1,
+                title: "单元1：科学技能",
+                items: [
+                    { name: "眼睛", desc: "视觉器官，观察物体的颜色、形状、大小和距离。", pinyin: "yǎn jīng", malay: "mata", english: "eye" },
+                    { name: "耳朵", desc: "听觉器官，感知各种声音的高、低、强、弱。", pinyin: "ěr duo", malay: "telinga", english: "ear" },
+                    { name: "鼻子", desc: "嗅觉器官，分辨各种气味（如香味和臭味）。", pinyin: "bí zi", malay: "hidung", english: "nose" },
+                    { name: "舌头", desc: "味觉器官，用来尝出酸甜苦辣咸等各种味道。", pinyin: "shé tou", malay: "lidah", english: "tongue" },
+                    { name: "皮肤", desc: "触觉器官，感觉冷热、粗糙、光滑和软硬。", pinyin: "pí fū", malay: "kulit", english: "skin" },
+                    { name: "感觉器官", desc: "人类用来感受周围世界的五个器官（眼、耳、鼻、舌、身）。", pinyin: "gǎn jué qì guān", malay: "organ deria", english: "sensory" },
+                    { name: "视觉", desc: "眼睛看到光线、颜色、形状和动作的能力。", pinyin: "shì jué", malay: "penglihatan", english: "vision" },
+                    { name: "听觉", desc: "耳朵听到周围各种高低强弱声音的能力。", pinyin: "tīng jué", malay: "pendengaran", english: "hearing" },
+                    { name: "嗅觉", desc: "鼻子闻到气体味道（如香味、臭味）的能力。", pinyin: "xiù jué", malay: "deria bau", english: "smell" },
+                    { name: "味觉", desc: "舌头尝出食物不同味道的能力。", pinyin: "wèi jué", malay: "deria rasa", english: "taste" },
+                    { name: "触觉", desc: "皮肤触摸并感知到温度和物体表面质感的能力。", pinyin: "chù jué", malay: "deria sentuh", english: "touch" },
+                    { name: "官能", desc: "人体各器官在正常生理状态下的功能 and 作用。", pinyin: "guān néng", malay: "fungsi organ / deria", english: "faculty" },
+                    { name: "口述", desc: "通过说话的形式，口头将自己的科学发现讲给大家听。", pinyin: "kǒu shù", malay: "lisan / komunikasi", english: "oral" },
+                    { name: "绘图", desc: "用画画、描线图等视觉方式把观察到的结果记录在纸上。", pinyin: "huì tú", malay: "melakar", english: "drawing" },
+                    { name: "书写", desc: "用写字、做文字记录的形式保存科学观察结果。", pinyin: "shū xiě", malay: "menulis", english: "writing" },
+                    { name: "信息与通信技术", desc: "使用电脑、多媒体及通信设备来高效学习、分享科学信息。", pinyin: "xìn xī yǔ tōng xìn jì shù", malay: "tmk (teknologi maklumat & komunikasi)", english: "ict" },
+                    { name: "用具", desc: "科学实验中使用的耐用工具和器材设备（如放大镜、试管等）。", pinyin: "yòng jù", malay: "peralatan", english: "apparatus" },
+                    { name: "材料", desc: "实验中耗用或研究使用的各种物质（如水、泥土、卡纸）。", pinyin: "cái liào", malay: "bahan", english: "materials" },
+                    { name: "标本", desc: "供科学研究或观察保留的动植物样本（如落叶标本、甲虫标本）。", pinyin: "biāo běn", malay: "spesimen", english: "specimens" },
+                    { name: "清洗", desc: "在实验完成之后，必须将所有使用过的工具洗干净并保持清洁。", pinyin: "qīng xǐ", malay: "membersihkan", english: "cleaning" },
+                    { name: "存放", desc: "将洗净、晾干的科学用具安全、整齐地放回原处存放。", pinyin: "cún fàng", malay: "menyimpan", english: "storing" },
+                    { name: "观察", desc: "利用各种感官来探索并收集周围事物的各种科学信息。", pinyin: "guān chá", malay: "memerhati", english: "observe" },
+                    { name: "分类", desc: "根据事物的相同特征 and 不同特征归入不同的组别中。", pinyin: "fēn lèi", malay: "mengelas", english: "classify" }
+                ]
+            },
+            {
+                id: 2,
+                title: "单元2：科学室规则",
+                items: [
+                    { name: "排队进门", desc: "在科学室外排好队伍，安静不推挤地进入。", pinyin: "pái duì jìn mén", malay: "beratur masuk", english: "lineup" },
+                    { name: "听从指示", desc: "听从老师的指挥进行实验，不乱动任何仪器与药品。", pinyin: "tīng cóng zhǐ shì", malay: "mematuhi arahan", english: "listen" },
+                    { name: "禁止嬉戏", desc: "科学室内严禁奔跑、打闹和玩耍，以免发生危险。", pinyin: "jìn zhǐ xī xì", malay: "dilarang bermain", english: "noplay" }
+                ]
+            },
+            {
+                id: 3,
+                title: "单元3：生物 and 非生物",
+                items: [
+                    { name: "生物", desc: "需要水、空气和食物，有生命、会成长和繁殖（如猫、植物）。", pinyin: "shēng wù", malay: "benda hidup", english: "living" },
+                    { name: "非生物", desc: "没有生命，不需要水和食物，不会成长（如石头、桌子）。", pinyin: "fēi shēng wù", malay: "benda bukan hidup", english: "nonliving" }
+                ]
+            },
+            {
+                id: 4,
+                title: "单元4：人类",
+                items: [
+                    { name: "眼睛", desc: "视觉器官，观察物体的颜色、形状、大小和距离。", pinyin: "yǎn jīng", malay: "mata", english: "eye" },
+                    { name: "耳朵", desc: "听觉器官，感知各种声音的高、低、强、弱。", pinyin: "ěr duo", malay: "telinga", english: "ear" },
+                    { name: "鼻子", desc: "嗅觉器官，分辨各种气味（如香味和臭味）。", pinyin: "bí zi", malay: "hidung", english: "nose" }
+                ]
+            },
+            {
+                id: 5,
+                title: "单元5：动物",
+                items: [
+                    { name: "鸟", desc: "身体覆羽毛，有一对翅膀，大部分擅长飞行。", pinyin: "niǎo", malay: "burung", english: "bird" },
+                    { name: "鱼", desc: "生活在水里，用鳃呼吸，靠鳍游泳生存。", pinyin: "yú", malay: "ikan", english: "fish" }
+                ]
+            },
+            {
+                id: 6,
+                title: "单元6：植物",
+                items: [
+                    { name: "花", desc: "植物的生殖器官，通常颜色鲜艳、吸引昆虫传播花粉。", pinyin: "huā", malay: "bunga", english: "flower" },
+                    { name: "根", desc: "植物的地下吸收器官，负责吸取水分和固定植物。", pinyin: "gēn", malay: "akar", english: "root" }
+                ]
+            }
+        ];
+    </script>
+
+    <!-- ======================================================= -->
+    <!--                  视图一：1C 课件登录界面                  -->
+    <!-- ======================================================= -->
+    <div id="login-view" class="font-style-kids fixed inset-0 bg-gradient-to-tr from-sky-400 via-blue-500 to-indigo-600 flex flex-col items-center justify-center z-50 p-4">
+        <div class="bg-white/95 dark:bg-slate-800/95 rounded-3xl p-6 md:p-8 shadow-2xl max-w-md w-full text-center border-4 border-yellow-300 dark:border-amber-500 animate__animated animate__bounceIn">
+            <div class="text-5xl md:text-6xl mb-3 float-anim">🔬</div>
+            <h1 class="text-3xl md:text-4xl text-sky-600 dark:text-sky-400 mb-6 tracking-wider font-bold">1年级科学</h1>
+            
+            <div class="mb-6 text-left">
+                <label class="block text-slate-700 dark:text-slate-300 font-bold mb-2">请输入登录密码：</label>
+                <input type="password" id="password-input" placeholder="请输入密码" class="w-full px-4 py-3 border-2 border-sky-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 text-center tracking-widest text-xl md:text-2xl font-black text-slate-700 transition">
+                <p id="login-error" class="text-red-500 text-sm mt-2 hidden animate__animated animate__shakeX">❌ 密码不正确，请再试试</p>
+            </div>
+
+            <button onclick="handleLogin()" class="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white text-lg md:text-xl py-3 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition mb-6 font-bold">
+                开始学习吧 🚀
+            </button>
+
+            <!-- 设计者署名区 -->
+            <div class="border-t border-slate-100 dark:border-slate-700 pt-4 text-xs text-slate-400 dark:text-slate-500">
+                Designed with ❤️ by <span class="font-bold text-sky-500 dark:text-sky-400">刘老师 / A.H. Lau</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!--                      主视窗操作画布                     -->
+    <!-- ======================================================= -->
+    <div id="main-view" class="hidden flex-1 flex overflow-hidden relative">
+        
+        <!-- 移动端侧边贴心黑屏挡板 -->
+        <div id="sidebar-overlay" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 z-20 transition-opacity duration-300"></div>
+
+        <!-- 侧边栏：单元选择 -->
+        <aside id="unit-sidebar" class="fixed md:static inset-y-0 left-0 z-30 w-72 md:w-80 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-700 flex flex-col shadow-xl md:shadow-none transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="p-5 bg-gradient-to-r from-blue-500 to-sky-500 text-white flex items-center gap-3">
+                <span class="text-3xl float-anim">👨‍🏫</span>
+                <div>
+                    <h2 class="font-kids text-lg md:text-xl leading-tight font-bold">一年级科学</h2>
+                </div>
+            </div>
+            
+            <div class="p-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
+                <!-- 🎨 优化目录字号，与单元选择文字“单元1”那行一样大（text-base font-bold），完美对齐 -->
+                <p class="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">📌 目录</p>
+                <button onclick="toggleMobileSidebar(false)" class="md:hidden text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-lg p-1">✕</button>
+            </div>
+
+            <!-- 动态渲染菜单 -->
+            <nav id="unit-menu" class="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar"></nav>
+
+            <!-- 常驻左侧底部署名 (已安全清除多余版权声明段) -->
+            <div class="p-4 border-t border-slate-100 dark:border-slate-700 text-center text-xs text-slate-400 dark:text-slate-500 bg-slate-50/50 dark:bg-slate-800/50">
+                <p class="font-medium">Designed with ❤️ by</p>
+                <p class="font-bold text-sky-600 dark:text-sky-400 mt-0.5">刘老师 / A.H. Lau</p>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 flex flex-col bg-slate-50 dark:bg-slate-900 relative overflow-hidden">
+            
+            <!-- 顶部控制条 -->
+            <header class="bg-white dark:bg-slate-800 min-h-[4.5rem] py-2 shadow-sm flex flex-col sm:flex-row items-center justify-between px-4 md:px-8 border-b border-slate-100 dark:border-slate-700 gap-3">
+                <div class="flex items-center w-full sm:w-auto justify-between sm:justify-start">
+                    <div class="flex items-center">
+                        <button onclick="toggleMobileSidebar(true)" class="md:hidden mr-3 p-2 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        </button>
+                        <h2 id="current-unit-title" class="text-xl md:text-2xl lg:text-3xl font-kids text-slate-800 dark:text-slate-100 truncate font-bold">加载中...</h2>
+                    </div>
+                    
+                    <!-- 设置按钮 (移动端可见) -->
+                    <button onclick="openSettingsModal(true)" class="sm:hidden p-2 bg-sky-50 dark:bg-slate-700 text-sky-600 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-slate-600 rounded-xl transition ml-2 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                
+                <!-- 模块标签选择 & 电脑端设置按钮组合区 -->
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div class="flex-1 sm:flex-initial overflow-x-auto custom-scrollbar flex bg-slate-100 dark:bg-slate-700 p-1 rounded-xl border dark:border-slate-600">
+                        <div class="flex flex-row space-x-1 min-w-max">
+                            <button id="tab-cards" onclick="switchTab('cards')" class="px-3 md:px-5 py-2 font-kids rounded-lg text-xs md:text-sm lg:text-base transition-all shadow-sm bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-400">
+                                📑 词卡学习
+                            </button>
+                            <button id="tab-game1" onclick="switchTab('game1')" class="px-3 md:px-5 py-2 font-kids rounded-lg text-xs md:text-sm lg:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400">
+                                🎧 听音选图
+                            </button>
+                            <button id="tab-game2" onclick="switchTab('game2')" class="px-3 md:px-5 py-2 font-kids rounded-lg text-xs md:text-sm lg:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400">
+                                🔤 听音选字
+                            </button>
+                            <button id="tab-game3" onclick="switchTab('game3')" class="px-3 md:px-5 py-2 font-kids rounded-lg text-xs md:text-sm lg:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400">
+                                🧩 图文配对
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 电脑端设置面板触点 -->
+                    <button onclick="openSettingsModal(true)" class="hidden sm:flex items-center gap-1.5 px-4 py-2.5 bg-slate-100 hover:bg-sky-100 dark:bg-slate-700 dark:hover:bg-slate-600 border dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-400 rounded-xl text-sm font-semibold transition active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>设置</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 操作画板 -->
+            <div class="flex-1 overflow-y-auto p-4 pb-28 md:p-8 md:pb-12 custom-scrollbar relative">
+                
+                <!-- 【模块A：词卡系统】 -->
+                <div id="panel-cards" class="animate__animated animate__fadeIn space-y-6">
+                    <div class="flex flex-col md:flex-row gap-3 justify-between items-start md:items-center bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+                        <!-- 全局双语拼音与马来文开关 -->
+                        <div class="flex items-center gap-3 w-full md:w-auto">
+                            <span class="text-xs md:text-sm text-sky-800 dark:text-sky-300 font-bold">🌐 拼音 & Malay 双语模式:</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="global-bilingual-switch" onchange="toggleBilingualGlobal(this.checked)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-200 dark:bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
+                            </label>
+                        </div>
+                        <button onclick="readAllCards()" class="w-full md:w-auto bg-gradient-to-r from-sky-500 to-blue-600 text-white px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-md hover:brightness-110 font-bold active:scale-95 transition-all">
+                            🗣️ 自动顺序读全部
+                        </button>
+                    </div>
+                    
+                    <!-- 动态自适应网格 -->
+                    <div id="cards-container" class="grid gap-6 w-full"></div>
+                </div>
+
+                <!-- 【模块B：听音选图】 -->
+                <div id="panel-game1" class="hidden animate__animated animate__fadeIn max-w-4xl mx-auto space-y-6">
+                    
+                    <!-- 听音选图 开始说明卡 -->
+                    <div id="g1-start-screen" class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-lg border-2 border-purple-100 dark:border-purple-900/50 text-center space-y-4 animate__animated animate__zoomIn">
+                        <div class="text-5xl float-anim">🎧</div>
+                        <h3 class="text-2xl md:text-3xl font-kids text-purple-600 dark:text-purple-400 font-bold">听音选图</h3>
+                        
+                        <div class="bg-purple-50/70 dark:bg-slate-900/50 rounded-2xl p-4 text-left space-y-2 max-w-md mx-auto border border-purple-100/50 dark:border-purple-900/30">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm font-semibold">1. 点击听发音。</p>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm font-semibold">2. 选择正确的图案。</p>
+                        </div>
+                        
+                        <button onclick="startGame1()" class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-kids text-base md:text-lg px-8 py-3.5 rounded-2xl shadow-lg hover:brightness-110 active:scale-95 transition-all font-bold">
+                            开始 🚀
+                        </button>
+                    </div>
+
+                    <!-- 听音选图 核心游玩区 -->
+                    <div id="g1-play-screen" class="hidden bg-white dark:bg-slate-800 rounded-3xl p-4 md:p-8 shadow-lg border-2 md:border-4 border-purple-100 dark:border-purple-900/50">
+                        
+                        <div id="g1-gameplay-area" class="space-y-6">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b dark:border-slate-700 pb-4">
+                                <h3 class="text-xl md:text-2xl font-kids text-purple-600 dark:text-purple-400 flex items-center gap-2 font-bold">🎧 听音选图</h3>
+                            </div>
+
+                            <!-- 计分状态条 -->
+                            <div class="flex justify-between items-center text-xs md:text-sm font-semibold gap-2">
+                                <span class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 px-3 md:px-4 py-2 rounded-xl border dark:border-slate-700 truncate">答题：<span id="g1-progress" class="text-purple-600 dark:text-purple-400 font-bold text-sm md:text-lg">0 / 5</span> 题</span>
+                                <span class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 px-3 md:px-4 py-2 rounded-xl border dark:border-slate-700 truncate">得分：<span id="g1-score" class="text-emerald-500 dark:text-emerald-400 font-bold text-sm md:text-lg">0</span> 分</span>
+                            </div>
+
+                            <!-- 声频操作器 -->
+                            <div class="flex flex-col items-center justify-center py-4 md:py-8 bg-purple-50/50 dark:bg-purple-950/20 rounded-2xl border-2 border-dashed border-purple-200 dark:border-purple-900/40 mb-4 md:mb-6">
+                                <button id="g1-audio-btn" onclick="playGame1Audio()" class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-tr from-purple-500 to-indigo-500 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition text-2xl md:text-4xl mb-1 disabled:opacity-50">
+                                    🔊
+                                </button>
+                                <p id="g1-hint" class="text-[10px] md:text-xs text-slate-400 dark:text-slate-500 mt-1">点击喇叭可重复听发音</p>
+                            </div>
+
+                            <!-- 选项展示 -->
+                            <div id="g1-options-container" class="grid gap-4 md:gap-6"></div>
+                        </div>
+
+                        <!-- 听音选图 成绩结算展示卡 -->
+                        <div id="g1-result-area" class="hidden text-center p-8 bg-purple-50 dark:bg-purple-950/20 rounded-3xl border-2 border-purple-200 dark:border-purple-800 animate__animated animate__bounceIn">
+                            <span class="text-5xl">👑</span>
+                            <h4 class="text-2xl font-kids text-purple-700 dark:text-purple-400 mt-2 font-bold">太棒了，完成挑战！</h4>
+                            <p class="text-slate-600 dark:text-slate-300 mt-2 text-base md:text-lg">得分：<strong class="text-3xl text-purple-600 dark:text-purple-400 font-bold" id="g1-final-score-val">0</strong> 分</p>
+                            <button onclick="resetGame1UI()" class="mt-6 bg-purple-600 text-white font-kids px-8 py-3 rounded-2xl shadow-md hover:bg-purple-700 transition-all font-bold">返回 🔄</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 【模块C：听音选字】 -->
+                <div id="panel-game2" class="hidden animate__animated animate__fadeIn max-w-4xl mx-auto space-y-6">
+                    
+                    <!-- 听音选字 开始说明卡 -->
+                    <div id="g2-start-screen" class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-lg border-2 border-sky-100 dark:border-sky-900/50 text-center space-y-4 animate__animated animate__zoomIn">
+                        <div class="text-5xl float-anim">🔤</div>
+                        <h3 class="text-2xl md:text-3xl font-kids text-sky-600 dark:text-sky-400 font-bold">听音选字</h3>
+                        
+                        <div class="bg-sky-50/70 dark:bg-slate-900/50 rounded-2xl p-4 text-left space-y-2 max-w-md mx-auto border border-sky-100/50 dark:border-sky-900/30">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm font-semibold">1. 点击听发音。</p>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm font-semibold">2. 选择正确的文字。</p>
+                        </div>
+                        
+                        <button onclick="startGame2()" class="bg-gradient-to-r from-sky-500 to-blue-600 text-white font-kids text-base md:text-lg px-8 py-3.5 rounded-2xl shadow-lg hover:brightness-110 active:scale-95 transition-all font-bold">
+                            开始 🚀
+                        </button>
+                    </div>
+
+                    <!-- 听音选字 游玩核心画布 -->
+                    <div id="g2-play-screen" class="hidden bg-white dark:bg-slate-800 rounded-3xl p-4 md:p-8 shadow-lg border-2 md:border-4 border-sky-100 dark:border-sky-900/50">
+                        
+                        <div id="g2-gameplay-area" class="space-y-6">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b dark:border-slate-700 pb-4">
+                                <h3 class="text-xl md:text-2xl font-kids text-sky-600 dark:text-sky-400 flex items-center gap-2 font-bold">🔤 听音选字</h3>
+                            </div>
+
+                            <!-- 计分状态条 -->
+                            <div class="flex justify-between items-center text-xs md:text-sm font-semibold gap-2">
+                                <span class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 px-3 md:px-4 py-2 rounded-xl border dark:border-slate-700 truncate">答题：<span id="g2-progress" class="text-sky-600 dark:text-sky-400 font-bold text-sm md:text-lg">0 / 5</span> 题</span>
+                                <span class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 px-3 md:px-4 py-2 rounded-xl border dark:border-slate-700 truncate">得分：<span id="g2-score" class="text-emerald-500 dark:text-emerald-400 font-bold text-sm md:text-lg">0</span> 分</span>
+                            </div>
+
+                            <!-- 声频操作器 -->
+                            <div class="flex flex-col items-center justify-center py-4 md:py-8 bg-sky-50/50 dark:bg-sky-950/20 rounded-2xl border-2 border-dashed border-sky-200 dark:border-sky-900/40 mb-4 md:mb-6">
+                                <button id="g2-audio-btn" onclick="playGame2Audio()" class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-tr from-sky-500 to-blue-500 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition text-2xl md:text-4xl mb-1 disabled:opacity-50">
+                                    🔊
+                                </button>
+                                <p id="g2-hint" class="text-[10px] md:text-xs text-slate-400 dark:text-slate-500 mt-1">点击喇叭可重复听发音</p>
+                            </div>
+
+                            <!-- 选项自适应展示画布 -->
+                            <div id="g2-options-container" class="grid gap-4 md:gap-6"></div>
+                        </div>
+
+                        <!-- 听音选字 成绩结算展示卡 -->
+                        <div id="g2-result-area" class="hidden text-center p-8 bg-sky-50 dark:bg-sky-950/20 rounded-3xl border-2 border-sky-200 dark:border-slate-700 animate__animated animate__bounceIn">
+                            <span class="text-5xl">👑</span>
+                            <h4 class="text-2xl font-kids text-sky-700 dark:text-sky-400 mt-2 font-bold">太棒了，完成挑战！</h4>
+                            <p class="text-slate-600 dark:text-slate-300 mt-2 text-base md:text-lg">得分：<strong class="text-3xl text-sky-600 dark:text-sky-400 font-bold" id="g2-final-score-val">0</strong> 分</p>
+                            <button onclick="resetGame2UI()" class="mt-6 bg-sky-600 text-white font-kids px-8 py-3 rounded-2xl shadow-md hover:bg-sky-700 transition-all font-bold">返回 🔄</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 【模块D：图文配对】 -->
+                <div id="panel-game3" class="hidden animate__animated animate__fadeIn max-w-3xl mx-auto space-y-6">
+                    
+                    <!-- 图文配对 开始说明卡 -->
+                    <div id="g3-start-screen" class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-lg border-2 border-orange-100 dark:border-orange-900/50 text-center space-y-4 animate__animated animate__zoomIn">
+                        <div class="text-5xl float-anim">🧩</div>
+                        <h3 class="text-2xl md:text-3xl font-kids text-orange-500 dark:text-orange-400 font-bold">图文配对</h3>
+                        
+                        <div class="bg-orange-50/70 dark:bg-slate-900/50 rounded-2xl p-4 text-left space-y-2 max-w-md mx-auto border border-orange-100/50 dark:border-orange-900/30">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm font-semibold">1. 观察图案。</p>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm font-semibold">2. 选择正确的文字。</p>
+                        </div>
+                        
+                        <button onclick="startGame3()" class="bg-gradient-to-r from-orange-500 to-amber-600 text-white font-kids text-base md:text-lg px-8 py-3.5 rounded-2xl shadow-lg hover:brightness-110 active:scale-95 transition-all font-bold">
+                            开始 🚀
+                        </button>
+                    </div>
+
+                    <!-- 图文配对 游玩核心画布 -->
+                    <div id="g3-play-screen" class="hidden bg-white dark:bg-slate-800 rounded-3xl p-4 md:p-8 shadow-lg border-2 md:border-4 border-orange-100 dark:border-orange-900/50">
+                        
+                        <div id="g3-gameplay-area" class="space-y-6">
+                            <div class="border-b dark:border-slate-700 pb-4">
+                                <h3 class="text-xl md:text-2xl font-kids text-orange-500 dark:text-orange-400 flex items-center gap-2 font-bold">🧩 图文配对</h3>
+                            </div>
+
+                            <!-- 记分进度栏 -->
+                            <div class="flex justify-between items-center text-xs md:text-sm font-semibold gap-2">
+                                <span class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 px-3 md:px-4 py-2 rounded-xl border dark:border-slate-700 truncate">进度：<span id="g3-progress" class="text-orange-600 dark:text-orange-400 font-bold text-sm md:text-lg">0 / 5</span> 题</span>
+                                <span class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 px-3 md:px-4 py-2 rounded-xl border dark:border-slate-700 truncate">得分：<span id="g3-score" class="text-emerald-500 dark:text-emerald-400 font-bold text-sm md:text-lg">0</span> 分</span>
+                            </div>
+
+                            <!-- 观察器 -->
+                            <div class="bg-orange-50/50 dark:bg-orange-950/20 rounded-2xl border-2 border-orange-100 dark:border-orange-900/40 p-4 md:p-8 flex flex-col items-center justify-center min-h-[10rem] md:min-h-[14rem]">
+                                <!-- 🎯 完美放大外框容器，确保一年级小朋友在黑板上能看得清清楚楚 -->
+                                <div id="g3-target-image" class="w-28 h-28 md:w-36 md:h-36 flex items-center justify-center overflow-hidden mb-1">
+                                    <!-- 动态内容 -->
+                                </div>
+                            </div>
+
+                            <!-- 选项卡按钮组 -->
+                            <div id="g3-options-container" class="grid gap-4"></div>
+                        </div>
+
+                        <!-- 图文配对 成绩结算展示卡 -->
+                        <div id="g3-result-area" class="hidden text-center p-8 bg-orange-50 dark:bg-orange-950/20 rounded-3xl border-2 border-orange-200 dark:border-orange-900/40 animate__animated animate__bounceIn">
+                            <span class="text-5xl">👑</span>
+                            <h4 class="text-2xl font-kids text-orange-700 dark:text-orange-400 mt-2 font-bold">太棒了，完成挑战！</h4>
+                            <p class="text-slate-600 dark:text-slate-300 mt-2 text-base md:text-lg">得分：<strong class="text-3xl text-orange-600 dark:text-orange-400 font-bold" id="g3-final-score-val">0</strong> 分</p>
+                            <p class="text-slate-600 dark:text-slate-300 mt-2 text-base md:text-lg">得分：<strong class="text-3xl text-orange-600 dark:text-orange-400 font-bold" id="g3-final-score-val">0</strong> 分</p>
+                            <button onclick="resetGame3UI()" class="mt-6 bg-orange-500 text-white font-kids px-8 py-3 rounded-2xl shadow-md hover:bg-orange-600 transition-all font-bold">返回 🔄</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ======================================================= -->
+    <!--            🆕 全功能教学课件悬浮设置面板 (Modal)        -->
+    <!-- ======================================================= -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white/95 dark:bg-slate-800/95 rounded-3xl p-6 shadow-2xl max-w-md w-full border-2 border-sky-100 dark:border-slate-700 animate__animated animate__zoomIn">
+            <div class="flex items-center justify-between border-b dark:border-slate-700 pb-4 mb-5">
+                <h3 class="text-xl font-kids text-sky-600 dark:text-sky-400 flex items-center gap-2 font-bold">
+                    ⚙️ 课件设置中心
+                </h3>
+                <button onclick="openSettingsModal(false)" class="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-2xl p-1">✕</button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 1. 字体配置 -->
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 font-bold mb-2.5 text-sm flex items-center gap-1.5">
+                        📝 选择教学字体:
+                    </label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="changeAppFont('kaiti')" id="font-btn-kaiti" class="py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95">
+                            标准楷体
+                        </button>
+                        <button onclick="changeAppFont('kids')" id="font-btn-kids" class="py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95">
+                            快乐幼体
+                        </button>
+                        <button onclick="changeAppFont('sans')" id="font-btn-sans" class="py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95">
+                            高清黑体
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 字号配置 -->
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 font-bold mb-2.5 text-sm flex items-center gap-1.5">
+                        📐 选择课件字号:
+                    </label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="changeFontSize('sm')" id="size-btn-sm" class="py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95">
+                            小号 (小屏)
+                        </button>
+                        <button onclick="changeFontSize('md')" id="size-btn-md" class="py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95">
+                            中号 (默认)
+                        </button>
+                        <button onclick="changeFontSize('lg')" id="size-btn-lg" class="py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95">
+                            大号 (投影)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 发音包配置 -->
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 font-bold mb-2 text-sm flex items-center gap-1.5">
+                        🗣️ 选择 AI 发音包:
+                    </label>
+                    <div class="relative">
+                        <select id="voice-select" onchange="selectAppVoice(this.value)" class="w-full px-3 py-2.5 border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 rounded-xl focus:outline-none focus:border-sky-500 text-xs custom-scrollbar">
+                            <!-- 动态加载发音引擎列表 -->
+                        </select>
+                    </div>
+                    <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1.5">
+                        *提示: 不同浏览器自带发音源不同（如 Chrome 独有 Google 语音，火狐/360 使用电脑系统语音）。系统已为您自动推荐当前最准的发音源！
+                    </p>
+                </div>
+
+                <!-- 4. 深色模式配置 -->
+                <div class="flex items-center justify-between border-t dark:border-slate-700 pt-4">
+                    <div>
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                            🌓 投影仪/护眼深色模式:
+                        </p>
+                        <p class="text-[10px] text-slate-400 dark:text-slate-500">弱光及课堂投影教学时建议开启</p>
+                    </div>
+                    <!-- 开关按钮 -->
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode(this.checked)" class="sr-only peer">
+                        <div class="w-14 h-7 bg-slate-200 dark:bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="border-t dark:border-slate-700 pt-4 mt-6 flex gap-3">
+                <button onclick="handleResetClick()" id="reset-btn" class="w-1/2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-kids text-sm py-2.5 rounded-xl transition border border-rose-200 dark:border-rose-900/30 font-bold active:scale-95 shadow-sm">
+                    ⚠️ 重置设置
+                </button>
+                <button onclick="openSettingsModal(false)" class="w-1/2 bg-sky-500 hover:bg-sky-600 text-white font-kids text-sm py-2.5 rounded-xl transition font-bold shadow-md active:scale-95">
+                    确定并保存 💾
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!--                  核心控制引擎 JavaScript                -->
+    <!-- ======================================================= -->
+    <script>
+        let currentUnitIndex = 0;
+        let currentTab = 'cards';
+        let showBilingual = false; // 全局双语展示模式开关状态
+        
+        // 听音选图 控制变量
+        let g1CurrentQuestion = null;
+        let g1RoundCount = 0;
+        let g1ScoreCount = 0;
+        let g1IsActive = false;
+        let g1QuestionPool = []; // 听音选图独立非重复题库池
+
+        // 听音选字 控制变量
+        let g2CurrentQuestion = null;
+        let g2RoundCount = 0;
+        let g2ScoreCount = 0;
+        let g2IsActive = false;
+        let g2QuestionPool = []; // 听音选字独立非重复题库池
+
+        // 图文配对 控制变量
+        let g3CurrentQuestion = null;
+        let g3RoundCount = 0;
+        let g3ScoreCount = 0;
+        let g3IsActive = false;
+        let g3QuestionPool = []; // 图文配对独立非重复题库池
+
+        // 语音引擎专用的发音包
+        let appVoices = [];
+        let activeVoice = null;
+        let selectedVoiceURI = ''; // 记录选中的发音源URI
+
+        // 重置二次确认控制状态
+        let resetConfirmStage = 0; // 0: 正常状态, 1: 待确认状态
+        let resetConfirmTimeout = null;
+
+        // 唤醒发音包加载并实时刷新配置列表 (新增顶级黄金声效优先级自动过滤)
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                appVoices = window.speechSynthesis.getVoices();
+                // 仅筛选中文(Mandarin)发音源
+                const zhVoices = appVoices.filter(v => {
+                    const lang = v.lang.replace('_', '-').toLowerCase();
+                    return lang.startsWith('zh');
+                });
+                
+                // 刷新设置中的下拉菜单
+                const voiceSelect = document.getElementById('voice-select');
+                if (voiceSelect) {
+                    if (zhVoices.length === 0) {
+                        voiceSelect.innerHTML = `<option value="">系统暂无中文发音，采用默认普通话</option>`;
+                    } else {
+                        voiceSelect.innerHTML = zhVoices.map(v => {
+                            let label = v.name;
+                            if (v.name.includes('Google') && (v.name.includes('普通话') || v.name.includes('Mandarin'))) {
+                                label += ' (推荐-Chrome最佳普通话)';
+                            } else if (v.name.includes('Xiaoxiao')) {
+                                label += ' (推荐-微软高清晓晓)';
+                            } else if (v.name.includes('Tingting')) {
+                                label += ' (推荐-苹果高清婷婷)';
+                            } else if (v.name.includes('Yaoyao')) {
+                                label += ' (推荐-高清瑶瑶)';
+                            }
+                            const isSelected = (v.voiceURI === selectedVoiceURI || v.name === localStorage.getItem('science_voice_name')) ? 'selected' : '';
+                            return `<option value="${v.voiceURI}" ${isSelected}>${label}</option>`;
+                        }).join('');
+                    }
+                }
+
+                // 部署初始化发音源 (采用智能匹配算法，在任何浏览器下自动找出最准、最好的发音)
+                if (zhVoices.length > 0) {
+                    let storedVoiceURI = localStorage.getItem('science_voice_uri') || selectedVoiceURI;
+                    let storedVoiceName = localStorage.getItem('science_voice_name');
+                    
+                    // 完美双通道安全匹配：优先匹配 URI，其次匹配名称 (适配不同浏览器跨平台识别)
+                    let targetVoice = zhVoices.find(v => v.voiceURI === storedVoiceURI);
+                    if (!targetVoice && storedVoiceName) {
+                        targetVoice = zhVoices.find(v => v.name === storedVoiceName);
+                    }
+
+                    if (!targetVoice) {
+                        // 优先级队列：按照声音还原度和发音准确度进行智能寻找
+                        const premiumKeywords = [
+                            'Google 普通话', 
+                            'Google Mand', 
+                            'Xiaoxiao', 
+                            'Tingting', 
+                            'Google', 
+                            'Yaoyao', 
+                            'Huihui', 
+                            'Kangkang', 
+                            'Premium'
+                        ];
+                        
+                        for (let keyword of premiumKeywords) {
+                            targetVoice = zhVoices.find(v => v.name.includes(keyword));
+                            if (targetVoice) break;
+                        }
+                    }
+
+                    activeVoice = targetVoice || zhVoices[0];
+                    selectedVoiceURI = activeVoice.voiceURI;
+                    if(voiceSelect) voiceSelect.value = selectedVoiceURI;
+                }
+            }
+        }
+
+        // 绑定语音就绪监听，确保动态加载
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+        }
+
+        // 【字体动态转换器 - 精准响应式高亮效果器】
+        function changeAppFont(fontKey) {
+            const body = document.getElementById('app-body');
+            body.classList.remove('font-style-kaiti', 'font-style-kids', 'font-style-sans');
+            
+            const buttons = ['kaiti', 'kids', 'sans'];
+            buttons.forEach(k => {
+                const btn = document.getElementById(`font-btn-${k}`);
+                if(btn) {
+                    btn.className = "py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 hover:border-slate-300 dark:hover:bg-slate-700 dark:hover:border-slate-600 hover:scale-105 active:scale-95 shadow-sm";
+                }
+            });
+
+            body.classList.add(`font-style-${fontKey}`);
+            const activeBtn = document.getElementById(`font-btn-${fontKey}`);
+            if(activeBtn) {
+                activeBtn.className = "py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer bg-sky-500 text-white border-sky-500 dark:bg-sky-600 dark:border-sky-400 shadow-lg scale-105";
+            }
+            localStorage.setItem('science_font_style', fontKey);
+        }
+
+        // 【字号动态缩放转换器 - 升级比例基准缩放】
+        function changeFontSize(sizeKey) {
+            const htmlEl = document.documentElement;
+            htmlEl.classList.remove('font-size-sm', 'font-size-md', 'font-size-lg');
+            htmlEl.classList.add(`font-size-${sizeKey}`);
+
+            const keys = ['sm', 'md', 'lg'];
+            keys.forEach(k => {
+                const btn = document.getElementById(`size-btn-${k}`);
+                if (btn) {
+                    btn.className = "py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 hover:border-slate-300 dark:hover:bg-slate-700 dark:hover:bg-slate-600 hover:scale-105 active:scale-95 shadow-sm";
+                }
+            });
+
+            const activeBtn = document.getElementById(`size-btn-${sizeKey}`);
+            if (activeBtn) {
+                activeBtn.className = "py-2.5 px-1 rounded-xl text-xs font-bold border-2 text-center transition-all duration-200 cursor-pointer bg-sky-500 text-white border-sky-500 dark:bg-sky-600 dark:border-sky-400 shadow-lg scale-105";
+            }
+            localStorage.setItem('science_font_size', sizeKey);
+        }
+
+        // 【AI 发音包配置】
+        function selectAppVoice(voiceURI) {
+            if ('speechSynthesis' in window && appVoices.length > 0) {
+                const selected = appVoices.find(v => v.voiceURI === voiceURI);
+                if (selected) {
+                    activeVoice = selected;
+                    selectedVoiceURI = voiceURI;
+                    localStorage.setItem('science_voice_uri', voiceURI);
+                    localStorage.setItem('science_voice_name', selected.name);
+                    speak(`切换成功。这是新的发音。`);
+                }
+            }
+        }
+
+        // 【深色模式触发开关】
+        function toggleDarkMode(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            document.getElementById('dark-mode-toggle').checked = isDark;
+            localStorage.setItem('science_dark_mode', isDark ? 'true' : 'false');
+        }
+
+        // 【安全两阶段重置设置机制】
+        function handleResetClick() {
+            const btn = document.getElementById('reset-btn');
+            
+            if (resetConfirmStage === 0) {
+                // 进入一击确认待命状态
+                resetConfirmStage = 1;
+                btn.className = "w-1/2 bg-red-500 hover:bg-red-600 text-white font-kids text-sm py-2.5 rounded-xl transition font-bold active:scale-95 shadow-lg animate-pulse";
+                btn.innerText = "❓ 确定要重置吗？";
+                
+                // 设置4秒安全恢复倒计时，防止老师改变主意
+                resetConfirmTimeout = setTimeout(() => {
+                    cancelResetConfirm();
+                }, 4000);
+            } else {
+                // 执行第二次点击：正式执行重置
+                clearTimeout(resetConfirmTimeout);
+                executeResetSettings();
+            }
+        }
+
+        // 取消并还原重置按钮状态
+        function cancelResetConfirm() {
+            resetConfirmStage = 0;
+            const btn = document.getElementById('reset-btn');
+            if (btn) {
+                btn.className = "w-1/2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-kids text-sm py-2.5 rounded-xl transition border border-rose-200 dark:border-rose-900/30 font-bold active:scale-95 shadow-sm";
+                btn.innerText = "⚠️ 重置设置";
+            }
+        }
+
+        // 正式执行还原
+        function executeResetSettings() {
+            // 清除本地缓存的所有配置
+            localStorage.removeItem('science_font_style');
+            localStorage.removeItem('science_font_size');
+            localStorage.removeItem('science_dark_mode');
+            localStorage.removeItem('science_voice_uri');
+            localStorage.removeItem('science_voice_name');
+
+            // 恢复至默认原始状态
+            changeAppFont('kaiti');
+            changeFontSize('md');
+            toggleDarkMode(false);
+
+            // 清除选中发音URI并重新触发检测默认最准发音源
+            selectedVoiceURI = '';
+            loadVoices();
+
+            // 还原重置状态与按钮UI
+            resetConfirmStage = 0;
+            const btn = document.getElementById('reset-btn');
+            if (btn) {
+                btn.className = "w-1/2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-kids text-sm py-2.5 rounded-xl transition border border-rose-200 dark:border-rose-900/30 font-bold active:scale-95 shadow-sm";
+                btn.innerText = "⚠️ 重置设置";
+            }
+
+            // 语音声频确认反馈
+            speak("设置已重置为默认状态");
+        }
+
+        // 【打开/隐藏 设置窗口】
+        function openSettingsModal(isOpen) {
+            const modal = document.getElementById('settings-modal');
+            if(isOpen) {
+                cancelResetConfirm(); // 每次打开窗口时确保重置按钮处于安全初始状态
+                loadVoices();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // 【移动端侧边栏控制器】
+        function toggleMobileSidebar(isOpen) {
+            const sidebar = document.getElementById('unit-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (isOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // 【登录验证】
+        function handleLogin() {
+            const pwd = document.getElementById('password-input').value.trim().toUpperCase();
+            if (pwd === '1C') {
+                document.getElementById('login-view').classList.add('hidden');
+                document.getElementById('main-view').classList.remove('hidden');
+                initSystem();
+            } else {
+                const error = document.getElementById('login-error');
+                error.classList.remove('hidden');
+                setTimeout(() => error.classList.add('hidden'), 3000);
+            }
+        }
+
+        // =======================================================
+        // 【核心修改】带完备语系同步的纯净朗读引擎（已精准移除零宽空格多余逻辑）
+        // =======================================================
+        function speak(text, onEndCallback) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // 强力清除冲突语音，提升交互灵敏度
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // 将utterance.lang同步重写为选中配音人的lang标记，防止静默退避
+                if (activeVoice) {
+                    utterance.voice = activeVoice;
+                    utterance.lang = activeVoice.lang;
+                } else {
+                    utterance.lang = 'zh-CN';
+                }
+
+                utterance.rate = 0.95; // 黄金少儿流畅语速
+                utterance.pitch = 1.05; // 稍带亲和力的高频率
+                
+                if (onEndCallback) {
+                    let called = false;
+                    // 安全保护：5秒内必须强行解脱并执行回调，彻底杜绝因底层引擎休眠引起的流程卡死
+                    const safetyTimeout = setTimeout(() => {
+                        if (!called) {
+                            called = true;
+                            onEndCallback();
+                        }
+                    }, 5000);
+                    
+                    utterance.onend = () => {
+                        clearTimeout(safetyTimeout);
+                        if (!called) {
+                            called = true;
+                            onEndCallback();
+                        }
+                    };
+                    utterance.onerror = () => {
+                        clearTimeout(safetyTimeout);
+                        if (!called) {
+                            called = true;
+                            onEndCallback();
+                        }
+                    };
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                if (onEndCallback) onEndCallback();
+            }
+        }
+
+        // 【课件专用声音效果合成引擎 - 音量大幅度高亮强化版本】
+        function playSoundEffect(isCorrect) {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                if (isCorrect) {
+                    // 欢快、灵动的叮咚高音
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                    osc.frequency.setValueAtTime(880.00, ctx.currentTime + 0.08); // A5
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } else {
+                    // 强效、浑厚、极度分明的双重谐振错误嗡嗡声
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc1.type = 'triangle';
+                    osc1.frequency.setValueAtTime(140, ctx.currentTime);
+                    osc1.frequency.linearRampToValueAtTime(75, ctx.currentTime + 0.4);
+                    
+                    osc2.type = 'sawtooth';
+                    osc2.frequency.setValueAtTime(110, ctx.currentTime);
+                    osc2.frequency.linearRampToValueAtTime(60, ctx.currentTime + 0.4);
+                    
+                    gain.gain.setValueAtTime(1.0, ctx.currentTime); 
+                    gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.45);
+                    
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(ctx.currentTime + 0.45);
+                    osc2.stop(ctx.currentTime + 0.45);
+                }
+            } catch (e) {
+                console.warn("Audio Context is blocked.", e);
+            }
+        }
+
+        // 【系统初始化】
+        function initSystem() {
+            renderMenu();
+            selectUnit(0);
+            
+            // 🌟 重新读取 localStorage 缓存的用户设置，实现状态无缝恢复
+            const cachedFont = localStorage.getItem('science_font_style') || 'kaiti';
+            const cachedSize = localStorage.getItem('science_font_size') || 'md';
+            const cachedDark = localStorage.getItem('science_dark_mode') === 'true';
+
+            changeAppFont(cachedFont);
+            changeFontSize(cachedSize);
+            toggleDarkMode(cachedDark);
+        }
+
+        // 【渲染菜单】
+        function renderMenu() {
+            const menu = document.getElementById('unit-menu');
+            menu.innerHTML = CAMPUS_DATA.map((unit, index) => `
+                <button id="menu-btn-${index}" onclick="selectUnit(${index})" class="w-full text-left p-4 rounded-2xl font-kids flex items-center justify-between transition duration-200 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300">
+                    <span class="truncate pr-2 text-base font-bold">${unit.title}</span>
+                    <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-full">
+                        ${unit.items.length} 词
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        // 【单元切换】
+        function selectUnit(index) {
+            document.getElementById(`menu-btn-${currentUnitIndex}`)?.classList.remove('bg-sky-100', 'dark:bg-slate-700', 'text-sky-700', 'dark:text-sky-300', 'shadow-md', 'border-l-4', 'border-sky-500');
+            document.getElementById(`menu-btn-${currentUnitIndex}`)?.classList.add('text-slate-700', 'dark:text-slate-300');
+            
+            currentUnitIndex = index;
+            
+            const activeBtn = document.getElementById(`menu-btn-${index}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-700', 'dark:text-slate-300');
+                activeBtn.classList.add('bg-sky-100', 'dark:bg-slate-700', 'text-sky-700', 'dark:text-sky-300', 'shadow-md', 'border-l-4', 'border-sky-500');
+            }
+
+            const unit = CAMPUS_DATA[index];
+            document.getElementById('current-unit-title').innerText = unit.title;
+
+            // 重置所有游戏UI至说明指南页
+            resetGame1UI();
+            resetGame2UI();
+            resetGame3UI();
+
+            toggleMobileSidebar(false);
+            refreshActiveTab();
+        }
+
+        // 【Tab标签选择】
+        function switchTab(tabName) {
+            const tabs = ['cards', 'game1', 'game2', 'game3'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).className = "px-3 md:px-5 py-2 font-kids rounded-lg text-xs md:text-sm lg:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400";
+                document.getElementById(`panel-${t}`).classList.add('hidden');
+            });
+
+            const activeColors = {
+                cards: 'bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-400 shadow-sm border dark:border-slate-700',
+                game1: 'bg-white dark:bg-slate-800 text-purple-600 dark:text-purple-400 shadow-sm border dark:border-slate-700',
+                game2: 'bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-400 shadow-sm border dark:border-slate-700',
+                game3: 'bg-white dark:bg-slate-800 text-orange-500 dark:text-orange-400 shadow-sm border dark:border-slate-700'
+            };
+
+            document.getElementById(`tab-${tabName}`).className = `px-3 md:px-5 py-2 font-kids rounded-lg text-xs md:text-sm lg:text-base transition-all ${activeColors[tabName]}`;
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+            
+            currentTab = tabName;
+            refreshActiveTab();
+        }
+
+        // 【触发全局双语开关】
+        function toggleBilingualGlobal(isChecked) {
+            showBilingual = isChecked;
+            const unit = CAMPUS_DATA[currentUnitIndex];
+            renderCardsPanel(unit.items);
+        }
+
+        // 【重刷新活动Tab面板】
+        function refreshActiveTab() {
+            const unit = CAMPUS_DATA[currentUnitIndex];
+            if (currentTab === 'cards') {
+                renderCardsPanel(unit.items);
+            } else if (currentTab === 'game1') {
+                resetGame1UI();
+            } else if (currentTab === 'game2') {
+                resetGame2UI();
+            } else if (currentTab === 'game3') {
+                resetGame3UI();
+            }
+        }
+
+        // =======================================================
+        // 🖼️ 本地图片加载与高仿在线降级退避渲染核心
+        // =======================================================
+        function renderImage(item, unitId) {
+            // 本地路径解析 (e.g. images/Unit 1/eye.png)
+            const localImgUrl = `images/Unit ${unitId}/${item.english}.png`;
+            
+            // 原生 HTML syntax `alt` 属性完美搭载，并绑定 onerror 启动退避逻辑
+            return `<img src="${localImgUrl}" alt="${item.english}" data-unit-id="${unitId}" onerror="handleImgError(this, '${item.english}')" class="max-h-16 md:max-h-20 max-w-full object-contain mx-auto animate__animated animate__zoomIn">`;
+        }
+
+        // 本地加载失败触发器 (在此线上环境中触发后，会自动无缝转化为精美的 SVG 图标，并提醒本地路径)
+        function handleImgError(imgElement, englishName) {
+            imgElement.onerror = null; // 防止错误陷入循环
+            
+            const unitId = imgElement.dataset.unitId;
+            const svgFallback = DEFAULT_SVGS[englishName] || '';
+            
+            const container = document.createElement('div');
+            container.className = "w-full h-full flex flex-col items-center justify-center p-1 group relative cursor-help";
+            
+            container.innerHTML = `
+                <div class="flex-1 flex items-center justify-center">
+                    ${svgFallback}
+                </div>
+                <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 bg-slate-800/90 text-white text-[9px] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition duration-150 whitespace-nowrap pointer-events-none z-10 shadow-md">
+                    待配置图片: images/Unit ${unitId}/${englishName}.png
+                </div>
+            `;
+            imgElement.parentNode.replaceChild(container, imgElement);
+        }
+
+        // =======================================================
+        // 【词卡模块】动态网格自适应渲染（已完美移除 truncate 实现手机端自适应换行）
+        // =======================================================
+        function renderCardsPanel(items) {
+            const container = document.getElementById('cards-container');
+            const unit = CAMPUS_DATA[currentUnitIndex];
+            if (!items || items.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-400">⚠️ 本单元暂时还没有添加词卡数据</div>`;
+                return;
+            }
+
+            let gridColClass = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+            if (items.length === 1) gridColClass = 'grid-cols-1 max-w-md mx-auto';
+            else if (items.length === 2) gridColClass = 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto';
+            else if (items.length === 3) gridColClass = 'grid-cols-2 sm:grid-cols-3 max-w-5xl mx-auto';
+            else if (items.length === 4) gridColClass = 'grid-cols-2 lg:grid-cols-4';
+
+            container.className = `grid ${gridColClass} gap-4 md:gap-6 w-full`;
+
+            container.innerHTML = items.map((item, i) => `
+                <div id="word-card-${i}" class="bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-100 dark:border-slate-700/80 shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-lg dark:hover:border-sky-500 hover:border-sky-300 relative group min-h-[14rem] md:min-h-[15rem]">
+                    <div class="w-full flex justify-end">
+                        <button onclick="event.stopPropagation(); speak('${item.desc}')" class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-600 hover:text-sky-700 dark:hover:text-sky-300 px-3 py-1.5 rounded-full transition-all font-bold">
+                            📖 解释
+                        </button>
+                    </div>
+                    
+                    <div class="h-16 md:h-20 w-full flex items-center justify-center p-2 overflow-hidden my-3">
+                        ${renderImage(item, unit.id)}
+                    </div>
+                    
+                    <div class="text-center w-full px-1">
+                        <!-- 🎨 替换 truncate 为 break-words whitespace-normal，完美自适应不截断 -->
+                        <span class="text-base sm:text-lg md:text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-wide block break-words whitespace-normal leading-tight" title="${item.name}">${item.name}</span>
+                        
+                        ${showBilingual ? `
+                            <div class="mt-2 p-1.5 bg-sky-50 dark:bg-slate-900/80 rounded-xl border border-sky-100/50 dark:border-slate-700/50 animate__animated animate__fadeIn">
+                                <p class="text-[11px] md:text-xs text-sky-950 dark:text-sky-300 font-bold">拼音: <span class="font-normal text-slate-600 dark:text-slate-400">${item.pinyin || ''}</span></p>
+                                <p class="text-[11px] md:text-xs text-sky-950 dark:text-sky-300 font-bold mt-0.5">Malay: <span class="font-normal text-slate-600 dark:text-slate-400 italic">${item.malay || ''}</span></p>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <button onclick="speak('${item.name}')" class="mt-4 w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 group-hover:bg-sky-50 dark:group-hover:bg-slate-600 group-hover:border-sky-300 dark:group-hover:border-sky-500 text-slate-500 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-300 py-2.5 rounded-2xl text-xs md:text-sm flex items-center justify-center gap-1.5 font-bold transition-all">
+                        🔊 点击朗读
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 顺序朗读词卡全流程
+        async function readAllCards() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            for (let i = 0; i < items.length; i++) {
+                const cardDom = document.getElementById(`word-card-${i}`);
+                if (cardDom) {
+                    cardDom.classList.add('border-sky-400', 'bg-sky-50/40', 'dark:bg-sky-950/20', 'scale-105');
+                }
+                speak(items[i].name);
+                await new Promise(resolve => setTimeout(resolve, 1800));
+                if (cardDom) {
+                    cardDom.classList.remove('border-sky-400', 'bg-sky-50/40', 'dark:bg-sky-950/20', 'scale-105');
+                }
+            }
+        }
+
+        // =======================================================
+        // 【听音选图】游戏逻辑控制 (引入非重复独立题库池，完美去重)
+        // =======================================================
+        function resetGame1UI() {
+            g1RoundCount = 0;
+            g1ScoreCount = 0;
+            g1IsActive = false;
+            g1CurrentQuestion = null;
+            g1QuestionPool = []; // 清空去重池
+            document.getElementById('g1-progress').innerText = `0 / 5`;
+            document.getElementById('g1-score').innerText = '0';
+            document.getElementById('g1-options-container').innerHTML = '';
+            
+            document.getElementById('g1-start-screen').classList.remove('hidden');
+            document.getElementById('g1-play-screen').classList.add('hidden');
+            document.getElementById('g1-gameplay-area').classList.remove('hidden');
+            document.getElementById('g1-result-area').classList.add('hidden');
+        }
+
+        function startGame1() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            if(!items || items.length === 0) return;
+            g1RoundCount = 0;
+            g1ScoreCount = 0;
+            g1IsActive = true;
+
+            // 🌟 核心去重：打乱顺序生成一轮的非重复独占考题池
+            g1QuestionPool = [...items].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('g1-start-screen').classList.add('hidden');
+            document.getElementById('g1-play-screen').classList.remove('hidden');
+            document.getElementById('g1-gameplay-area').classList.remove('hidden');
+            document.getElementById('g1-result-area').classList.add('hidden');
+            
+            nextGame1Question();
+        }
+
+        function playGame1Audio() {
+            if (g1CurrentQuestion) speak(g1CurrentQuestion.name);
+        }
+
+        function nextGame1Question() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            const totalAvailable = items.length;
+            const maxRounds = Math.min(5, totalAvailable); // 🌟 鲁棒性保护，防止题数大于词汇数造成报错
+
+            if (g1RoundCount >= maxRounds) {
+                document.getElementById('g1-gameplay-area').classList.add('hidden');
+                document.getElementById('g1-result-area').classList.remove('hidden');
+                document.getElementById('g1-final-score-val').innerText = g1ScoreCount;
+                speak(`听音选图挑战结束！你一共拿到了 ${g1ScoreCount} 分！`);
+                return;
+            }
+
+            g1RoundCount++;
+            document.getElementById('g1-progress').innerText = `${g1RoundCount} / ${maxRounds}`;
+            
+            // 🌟 从去重池中拉取下一题，绝不重复
+            g1CurrentQuestion = g1QuestionPool.shift();
+            
+            let options = [g1CurrentQuestion];
+            let distractors = items.filter(opt => opt.name !== g1CurrentQuestion.name);
+            distractors.sort(() => Math.random() - 0.5);
+            options = options.concat(distractors.slice(0, 3));
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('g1-options-container');
+            let colClass = 'grid-cols-2';
+            if (options.length === 1) colClass = 'grid-cols-1 max-w-sm mx-auto';
+            else if (options.length >= 3) colClass = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+            
+            container.className = `grid ${colClass} gap-4 w-full`;
+
+            container.innerHTML = options.map(opt => `
+                <button data-name="${opt.name}" onclick="verifyGame1Answer('${opt.name}', this)" class="bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-2xl md:rounded-3xl p-3 md:p-5 active:scale-95 transition-all shadow-sm flex flex-col items-center justify-center min-h-[6rem] sm:min-h-[8rem] md:min-h-[10rem] cursor-pointer">
+                    <div class="h-12 sm:h-16 md:h-20 w-full flex items-center justify-center overflow-hidden pointer-events-none">
+                        ${renderImage(opt, CAMPUS_DATA[currentUnitIndex].id)}
+                    </div>
+                </button>
+            `).join('');
+
+            setTimeout(playGame1Audio, 500);
+        }
+
+        function verifyGame1Answer(selectedName, element) {
+            if (!g1CurrentQuestion) return;
+
+            const container = document.getElementById('g1-options-container');
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedName === g1CurrentQuestion.name) {
+                g1ScoreCount += 20;
+                document.getElementById('g1-score').innerText = g1ScoreCount;
+                element.className = element.className.replace('border-slate-100 dark:border-slate-700', 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-4 shadow-lg');
+                playSoundEffect(true);
+                speak('答对了！', () => {
+                    setTimeout(nextGame1Question, 800);
+                });
+            } else {
+                element.className = element.className.replace('border-slate-100 dark:border-slate-700', 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 border-4 shadow-lg animate__animated animate__shakeX');
+                const correctButton = container.querySelector(`[data-name="${g1CurrentQuestion.name}"]`);
+                if (correctButton) {
+                    correctButton.className = correctButton.className.replace('border-slate-100 dark:border-slate-700', 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-4 animate__animated animate__pulse');
+                }
+                playSoundEffect(false); // 仅仅发出响亮警报错误提示音，不说话
+                setTimeout(nextGame1Question, 1200);
+            }
+            g1CurrentQuestion = null; 
+        }
+
+        // =======================================================
+        // 【听音选字】游戏逻辑控制 (引入非重复独立题库池，完美去重 + 文字自动换行)
+        // =======================================================
+        function resetGame2UI() {
+            g2RoundCount = 0;
+            g2ScoreCount = 0;
+            g2IsActive = false;
+            g2CurrentQuestion = null;
+            g2QuestionPool = []; // 清空去重池
+            document.getElementById('g2-progress').innerText = `0 / 5`;
+            document.getElementById('g2-score').innerText = '0';
+            document.getElementById('g2-options-container').innerHTML = '';
+            
+            document.getElementById('g2-start-screen').classList.remove('hidden');
+            document.getElementById('g2-play-screen').classList.add('hidden');
+            document.getElementById('g2-gameplay-area').classList.remove('hidden');
+            document.getElementById('g2-result-area').classList.add('hidden');
+        }
+
+        function startGame2() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            if(!items || items.length === 0) return;
+            g2RoundCount = 0;
+            g2ScoreCount = 0;
+            g2IsActive = true;
+
+            // 🌟 核心去重：打乱顺序生成一轮的非重复独占考题池
+            g2QuestionPool = [...items].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('g2-start-screen').classList.add('hidden');
+            document.getElementById('g2-play-screen').classList.remove('hidden');
+            document.getElementById('g2-gameplay-area').classList.remove('hidden');
+            document.getElementById('g2-result-area').classList.add('hidden');
+            
+            nextGame2Question();
+        }
+
+        function playGame2Audio() {
+            if (g2CurrentQuestion) speak(g2CurrentQuestion.name);
+        }
+
+        function nextGame2Question() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            const totalAvailable = items.length;
+            const maxRounds = Math.min(5, totalAvailable); // 🌟 鲁棒性保护，防止题数大于词汇数造成报错
+
+            if (g2RoundCount >= maxRounds) {
+                document.getElementById('g2-gameplay-area').classList.add('hidden');
+                document.getElementById('g2-result-area').classList.remove('hidden');
+                document.getElementById('g2-final-score-val').innerText = g2ScoreCount;
+                speak(`听音选字挑战结束！你一共拿到了 ${g2ScoreCount} 分！`);
+                return;
+            }
+
+            g2RoundCount++;
+            document.getElementById('g2-progress').innerText = `${g2RoundCount} / ${maxRounds}`;
+            
+            // 🌟 从去重池中拉取下一题，绝不重复
+            g2CurrentQuestion = g2QuestionPool.shift();
+            
+            let options = [g2CurrentQuestion];
+            let distractors = items.filter(opt => opt.name !== g2CurrentQuestion.name);
+            distractors.sort(() => Math.random() - 0.5);
+            options = options.concat(distractors.slice(0, 3));
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('g2-options-container');
+            let colClass = 'grid-cols-2';
+            if (options.length === 1) colClass = 'grid-cols-1 max-w-sm mx-auto';
+            else if (options.length >= 3) colClass = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+            
+            container.className = `grid ${colClass} gap-4 w-full`;
+
+            container.innerHTML = options.map(opt => `
+                <!-- 🎨 按钮上加入 whitespace-normal break-words leading-tight px-2，确保文字绝不截断 -->
+                <button data-name="${opt.name}" onclick="verifyGame2Answer('${opt.name}', this)" class="bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-2xl md:rounded-3xl p-3 md:p-6 text-base sm:text-xl md:text-2xl font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition-all shadow-sm flex items-center justify-center min-h-[4.5rem] sm:min-h-[6.5rem] md:min-h-[9rem] cursor-pointer whitespace-normal break-words leading-tight px-2">
+                    ${opt.name}
+                </button>
+            `).join('');
+
+            setTimeout(playGame2Audio, 500);
+        }
+
+        function verifyGame2Answer(selectedName, element) {
+            if (!g2CurrentQuestion) return;
+
+            const container = document.getElementById('g2-options-container');
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedName === g2CurrentQuestion.name) {
+                g2ScoreCount += 20;
+                document.getElementById('g2-score').innerText = g2ScoreCount;
+                element.className = element.className.replace('border-slate-100 dark:border-slate-700', 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-4 shadow-lg');
+                playSoundEffect(true);
+                speak('答对了！', () => {
+                    setTimeout(nextGame2Question, 800);
+                });
+            } else {
+                element.className = element.className.replace('border-slate-100 dark:border-slate-700', 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 border-4 shadow-lg animate__animated animate__shakeX');
+                const correctButton = container.querySelector(`[data-name="${g2CurrentQuestion.name}"]`);
+                if (correctButton) {
+                    correctButton.className = correctButton.className.replace('border-slate-100 dark:border-slate-700', 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-4 animate__animated animate__pulse');
+                }
+                playSoundEffect(false); // 仅仅发出响亮警报错误提示音，不说话
+                setTimeout(nextGame2Question, 1200);
+            }
+            g2CurrentQuestion = null; 
+        }
+
+        // =======================================================
+        // 【图文配对】游戏逻辑控制 (引入非重复独立题库池，完美去重 + 文字自动换行)
+        // =======================================================
+        function resetGame3UI() {
+            g3RoundCount = 0;
+            g3ScoreCount = 0;
+            g3IsActive = false;
+            g3CurrentQuestion = null;
+            g3QuestionPool = []; // 清空去重池
+            document.getElementById('g3-progress').innerText = `0 / 5`;
+            document.getElementById('g3-score').innerText = '0';
+            document.getElementById('g3-target-image').innerHTML = '';
+            document.getElementById('g3-options-container').innerHTML = '';
+            
+            document.getElementById('g3-start-screen').classList.remove('hidden');
+            document.getElementById('g3-play-screen').classList.add('hidden');
+            document.getElementById('g3-gameplay-area').classList.remove('hidden');
+            document.getElementById('g3-result-area').classList.add('hidden');
+        }
+
+        function startGame3() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            if(!items || items.length === 0) return;
+            g3RoundCount = 0;
+            g3ScoreCount = 0;
+            g3IsActive = true;
+
+            // 🌟 核心去重：打乱顺序生成一轮的非重复独占考题池
+            g3QuestionPool = [...items].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('g3-start-screen').classList.add('hidden');
+            document.getElementById('g3-play-screen').classList.remove('hidden');
+            document.getElementById('g3-gameplay-area').classList.remove('hidden');
+            document.getElementById('g3-result-area').classList.add('hidden');
+            
+            nextGame3Question();
+        }
+
+        function nextGame3Question() {
+            const items = CAMPUS_DATA[currentUnitIndex].items;
+            const totalAvailable = items.length;
+            const maxRounds = Math.min(5, totalAvailable); // 🌟 鲁棒性保护，防止题数大于词汇数造成报错
+
+            if (g3RoundCount >= maxRounds) {
+                document.getElementById('g3-gameplay-area').classList.add('hidden');
+                document.getElementById('g3-result-area').classList.remove('hidden');
+                document.getElementById('g3-final-score-val').innerText = g3ScoreCount;
+                speak(`图文配对结束！你拿到了 ${g3ScoreCount} 分！`);
+                return;
+            }
+
+            g3RoundCount++;
+            document.getElementById('g3-progress').innerText = `${g3RoundCount} / ${maxRounds}`;
+            
+            const unit = CAMPUS_DATA[currentUnitIndex];
+            
+            // 🌟 从去重池中拉取下一题，绝不重复
+            g3CurrentQuestion = g3QuestionPool.shift();
+            
+            document.getElementById('g3-target-image').innerHTML = renderImage(g3CurrentQuestion, unit.id);
+
+            let options = [g3CurrentQuestion];
+            let distractors = items.filter(opt => opt.name !== g3CurrentQuestion.name);
+            distractors.sort(() => Math.random() - 0.5);
+            options = options.concat(distractors.slice(0, 3));
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('g3-options-container');
+            let colClass = 'grid-cols-2';
+            if (options.length >= 3) colClass = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+            container.className = `grid ${colClass} gap-4 w-full`;
+
+            container.innerHTML = options.map(opt => `
+                <!-- 🎨 按钮上加入 whitespace-normal break-words leading-tight px-2，确保文字绝不截断 -->
+                <button data-name="${opt.name}" onclick="verifyGame3Answer('${opt.name}', this)" class="bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl py-2.5 sm:py-3.5 md:py-4 text-base sm:text-lg md:text-xl font-bold text-slate-700 dark:text-slate-200 active:scale-95 shadow-sm transition-all text-center cursor-pointer whitespace-normal break-words leading-tight px-2">
+                    ${opt.name}
+                </button>
+            `).join('');
+        }
+
+        function verifyGame3Answer(selectedName, element) {
+            if (!g3CurrentQuestion) return;
+
+            const container = document.getElementById('g3-options-container');
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedName === g3CurrentQuestion.name) {
+                g3ScoreCount += 20;
+                document.getElementById('g3-score').innerText = g3ScoreCount;
+                element.className = "bg-emerald-50 dark:bg-emerald-950/40 border-4 border-emerald-500 rounded-2xl py-3.5 md:py-4 text-lg md:text-xl font-bold text-emerald-700 dark:text-emerald-300 text-center animate__animated animate__pulse shadow-lg whitespace-normal break-words leading-tight px-2";
+                playSoundEffect(true);
+                speak('配对成功！', () => {
+                    setTimeout(nextGame3Question, 800);
+                });
+            } else {
+                element.className = "bg-red-50 dark:bg-red-950/40 border-4 border-red-500 rounded-2xl py-3.5 md:py-4 text-lg md:text-xl font-bold text-red-600 dark:text-red-300 text-center animate__animated animate__shakeX shadow-lg whitespace-normal break-words leading-tight px-2";
+                const correctButton = container.querySelector(`[data-name="${g3CurrentQuestion.name}"]`);
+                if (correctButton) {
+                    correctButton.className = "bg-emerald-50 dark:bg-emerald-950/40 border-4 border-emerald-500 rounded-2xl py-3.5 md:py-4 text-lg md:text-xl font-bold text-emerald-700 dark:text-emerald-300 text-center animate__animated animate__pulse shadow-lg whitespace-normal break-words leading-tight px-2";
+                }
+                playSoundEffect(false);
+                // 读完“正确答案是XXX”后，才安全且优雅地切入下一题
+                speak(`正确答案是：${g3CurrentQuestion.name}`, () => {
+                    setTimeout(nextGame3Question, 1000);
+                });
+            }
+
+            g3CurrentQuestion = null;
+        }
+    </script>
+</body>
+</html>
